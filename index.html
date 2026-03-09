@@ -6,11 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI & Humanity | E-Book</title>
 
-<!-- Google Fonts for modern typography -->
+<!-- Google Fonts -->
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
-/* Base Styles */
 body {
     font-family: 'Roboto', sans-serif;
     margin: 0;
@@ -40,26 +39,55 @@ nav a {
     transition: 0.3s;
 }
 
-nav a:hover {
-    color: #1da1f2;
-}
+nav a:hover { color: #1da1f2; }
 
-/* Hero Section */
+/* Hero Section with side layout */
 .hero {
     background: linear-gradient(135deg, #0a2540, #1da1f2);
     color: white;
-    text-align: center;
-    padding: 120px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 20px;
+    gap: 20px;
 }
 
-.hero h1 { font-size: 48px; margin-bottom: 10px; }
-.hero p { font-size: 20px; margin-bottom: 25px; }
-.hero .button {
+.hero-text {
+    flex: 1 1 300px;
+    max-width: 600px;
+}
+
+.hero-text h1 { font-size: 48px; margin-bottom: 20px; }
+.hero-text p { font-size: 20px; margin-bottom: 30px; }
+
+.hero-text .button {
     background: white;
     color: #0a2540;
     padding: 15px 30px;
     border-radius: 6px;
     font-weight: bold;
+}
+
+/* Book cover with 3D hover */
+.book-container {
+    flex: 1 1 250px;
+    perspective: 1000px;
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.book {
+    width: 220px;
+    border-radius: 6px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.book-container:hover .book {
+    transform: rotateY(10deg) rotateX(5deg) scale(1.05);
+    box-shadow: 0 25px 40px rgba(0,0,0,0.4);
 }
 
 /* Sections */
@@ -71,10 +99,9 @@ nav a:hover {
 
 .section h2 { color: #0a2540; margin-bottom: 20px; }
 
-/* Chapter Grid */
 .chapter-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
     gap: 20px;
 }
 
@@ -88,16 +115,7 @@ nav a:hover {
 
 .card:hover { transform: translateY(-5px); }
 
-/* Book Cover */
-.book {
-    display: block;
-    margin: 30px auto;
-    width: 220px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-    border-radius: 6px;
-}
-
-/* Download Section */
+/* Download section */
 .download {
     text-align: center;
     padding: 60px 20px;
@@ -121,11 +139,16 @@ footer {
     padding: 20px;
 }
 
-/* Smooth Scroll */
-html {
-    scroll-behavior: smooth;
+/* Smooth scroll */
+html { scroll-behavior: smooth; }
+
+/* Responsive adjustments */
+@media(max-width: 900px){
+    .hero { flex-direction: column; text-align: center; }
+    .hero-text { max-width: 100%; }
 }
 </style>
+
 </head>
 
 <body>
@@ -141,79 +164,59 @@ html {
 
 <!-- HERO SECTION -->
 <section class="hero" id="hero">
-<h1>AI & Humanity</h1>
-<p>Exploring Technology, Ethics, and the Future of Human Identity</p>
-<a href="#download" class="button">Download the E-Book</a>
-<img src="ebook-cover.png" alt="AI & Humanity Book Cover" class="book">
+    <div class="hero-text">
+        <h1>AI & Humanity</h1>
+        <p>Exploring Technology, Ethics, and the Future of Human Identity</p>
+        <a href="#download" class="button">Download the E-Book</a>
+    </div>
+    <div class="book-container">
+        <img src="ebook-cover.png" alt="AI & Humanity Book Cover" class="book">
+    </div>
 </section>
 
 <!-- ABOUT THE BOOK -->
 <section class="section" id="about">
-<h2>About the Book</h2>
-<p>
-Artificial Intelligence is reshaping our daily lives and industries—from personal assistants to automated decision-making.  
-This e-book explores both the promise and ethical challenges of AI, examining privacy, human identity, morality, and the future of society.
-</p>
+    <h2>About the Book</h2>
+    <p>
+        Artificial Intelligence is reshaping our daily lives and industries—from personal assistants to automated decision-making.  
+        This e-book explores both the promise and ethical challenges of AI, examining privacy, human identity, morality, and the future of society.
+    </p>
 </section>
 
 <!-- CHAPTERS -->
 <section class="section" id="chapters">
-<h2>What You'll Learn</h2>
-<div class="chapter-grid">
-<div class="card">
-<h3>🏠 Chapter 1: AI at Home</h3>
-<p>How AI influences daily routines, media, and personal choices.</p>
-</div>
-<div class="card">
-<h3>💼 Chapter 2: AI at Work</h3>
-<p>Automation boosts productivity but raises job displacement concerns.</p>
-</div>
-<div class="card">
-<h3>🚀 Chapter 3: The Promise of AI</h3>
-<p>Opportunities for faster diagnoses, fraud detection, and education.</p>
-</div>
-<div class="card">
-<h3>⚖️ Chapter 4: Risks We Cannot Ignore</h3>
-<p>Bias, privacy loss, and overreliance on automated decisions.</p>
-</div>
-<div class="card">
-<h3>🧠 Chapter 5: Philosophy & Moral Responsibility</h3>
-<p>Ethical guidance ensures AI respects human dignity.</p>
-</div>
-<div class="card">
-<h3>🙏 Chapter 6: Faith & Human Identity</h3>
-<p>AI is a tool; humans reflect meaning, morality, and spirituality.</p>
-</div>
-<div class="card">
-<h3>✅ Chapter 7: Case Studies</h3>
-<p>Successes in healthcare vs. failures in hiring algorithms.</p>
-</div>
-<div class="card">
-<h3>🔮 Chapter 8: The Future of AI</h3>
-<p>Responsible governance, transparency, and balance are key.</p>
-</div>
-</div>
+    <h2>What You'll Learn</h2>
+    <div class="chapter-grid">
+        <div class="card"><h3>🏠 Chapter 1: AI at Home</h3><p>How AI influences daily routines, media, and personal choices.</p></div>
+        <div class="card"><h3>💼 Chapter 2: AI at Work</h3><p>Automation boosts productivity but raises job displacement concerns.</p></div>
+        <div class="card"><h3>🚀 Chapter 3: The Promise of AI</h3><p>Opportunities for faster diagnoses, fraud detection, and education.</p></div>
+        <div class="card"><h3>⚖️ Chapter 4: Risks We Cannot Ignore</h3><p>Bias, privacy loss, and overreliance on automated decisions.</p></div>
+        <div class="card"><h3>🧠 Chapter 5: Philosophy & Moral Responsibility</h3><p>Ethical guidance ensures AI respects human dignity.</p></div>
+        <div class="card"><h3>🙏 Chapter 6: Faith & Human Identity</h3><p>AI is a tool; humans reflect meaning, morality, and spirituality.</p></div>
+        <div class="card"><h3>✅ Chapter 7: Case Studies</h3><p>Successes in healthcare vs. failures in hiring algorithms.</p></div>
+        <div class="card"><h3>🔮 Chapter 8: The Future of AI</h3><p>Responsible governance, transparency, and balance are key.</p></div>
+    </div>
 </section>
 
 <!-- AUTHOR -->
 <section class="section" id="author">
-<h2>About the Author</h2>
-<p>
-Samarria Ladson is a reflective thinker with a passion for philosophy, ethics, and modern technology.  
-Her work bridges philosophical inquiry and practical reality, encouraging thoughtful engagement with emerging technologies.
-</p>
+    <h2>About the Author</h2>
+    <p>
+        Samarria Ladson is a reflective thinker with a passion for philosophy, ethics, and modern technology.  
+        Her work bridges philosophical inquiry and practical reality, encouraging thoughtful engagement with emerging technologies.
+    </p>
 </section>
 
-<!-- DOWNLOAD SECTION -->
+<!-- DOWNLOAD -->
 <section id="download" class="download">
-<h2>Download the E-Book</h2>
-<p>Learn how AI shapes our world and how ethics must guide innovation.</p>
-<a href="AI-Humanity-Ebook.pdf" download class="button">Download Now</a>
+    <h2>Download the E-Book</h2>
+    <p>Learn how AI shapes our world and how ethics must guide innovation.</p>
+    <a href="AI-Humanity-Ebook.pdf" download class="button">Download Now</a>
 </section>
 
 <!-- FOOTER -->
 <footer>
-<p>© 2026 AI & Humanity | Created by Samarria Ladson</p>
+    <p>© 2026 AI & Humanity | Created by Samarria Ladson</p>
 </footer>
 
 </body>
